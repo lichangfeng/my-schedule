@@ -199,7 +199,7 @@ tbody tr:hover{background:rgba(34,211,238,.045)}
       <h1>上课纪录与薪资统计</h1>
       <p>记录每次授课，按月整理各机构堂数，直接给财务核对。</p>
     </div>
-    <div class="hero-badge">资料自动保存 · v27</div>
+    <div class="hero-badge">资料自动保存 · v29</div>
   </header>
 
   <nav class="mobile-nav no-print" aria-label="快速前往">
@@ -354,8 +354,8 @@ tbody tr:hover{background:rgba(34,211,238,.045)}
   "use strict";
 
   var STORAGE_KEY = "danceClassLedger.v1";
-  var DEFAULT_INSTITUTIONS = ["AS", "西美", "META", "i5", "洋湖实验", "跳动全城（吾悦）", "跳个街舞", "跳动全城（凯德壹）", "谢业", "跳動私教", "PY"];
-  var DEFAULT_RATES = { "跳个街舞": 100, "跳动全城（凯德壹）": 120, "跳動私教": 120, "PY": 80 };
+  var DEFAULT_INSTITUTIONS = ["AS", "西美", "META", "i5", "洋湖实验", "跳动全城（吾悦）", "跳个街舞", "跳动全城（凯德壹）", "谢业", "跳動私教", "PY", "XKING"];
+  var DEFAULT_RATES = { "跳个街舞": 100, "跳动全城（凯德壹）": 120, "跳動私教": 120, "PY": 80, "XKING": 100 };
   var DEFAULT_PAY_DAYS = {
     "META": 1,
     "AS": 15,
@@ -367,10 +367,11 @@ tbody tr:hover{background:rgba(34,211,238,.045)}
     "洋湖实验": 31,
     "跳个街舞": 15,
     "PY": 31,
-    "跳動私教": 18
+    "跳動私教": 18,
+    "XKING": 15
   };
   var INSTITUTION_ALIASES = { "长郡外国语实验": "跳动全城（吾悦）", "長郡外國語實驗": "跳动全城（吾悦）", "洋湖實驗": "洋湖实验", "新私教": "跳動私教" };
-  function canonicalInstitutionName(name) { var text = String(name || "").replace(/\s+/g, " ").trim(); return INSTITUTION_ALIASES[text] || text; }
+  function canonicalInstitutionName(name) { var text = String(name || "").replace(/\s+/g, " ").trim(); if (/^xking$/i.test(text)) return "XKING"; return INSTITUTION_ALIASES[text] || text; }
   var COURSE_BY_INSTITUTION = {
     "AS": ["AS"],
     "西美": ["西美"],
@@ -382,7 +383,8 @@ tbody tr:hover{background:rgba(34,211,238,.045)}
     "跳动全城（凯德壹）": ["跳动全城（凯德壹）"],
     "谢业": ["谢业"],
     "跳動私教": ["跳動私教"],
-    "PY": ["PY"]
+    "PY": ["PY"],
+    "XKING": ["XKING"]
   };
   var STATUS_LABELS = {
     completed: "已完成", substitute: "代课", planned: "待授课",
@@ -487,6 +489,7 @@ tbody tr:hover{background:rgba(34,211,238,.045)}
       Object.keys(DEFAULT_PAY_DAYS).forEach(function (name) { data.payDays[name] = DEFAULT_PAY_DAYS[name]; });
       data.payDayRulesV2206 = true;
     }
+    if (data.payDays.XKING === undefined || data.payDays.XKING === null) data.payDays.XKING = 15;
   }
   function saveState() {
     try {
@@ -1028,7 +1031,7 @@ tbody tr:hover{background:rgba(34,211,238,.045)}
   render();
 
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register("./ledger-sw.js?v=28", { updateViaCache: "none" }).catch(function () {});
+    navigator.serviceWorker.register("./ledger-sw.js?v=29", { updateViaCache: "none" }).catch(function () {});
   }
   var ledgerUpdateButton = document.createElement("button");
   ledgerUpdateButton.id = "manual-update-button";

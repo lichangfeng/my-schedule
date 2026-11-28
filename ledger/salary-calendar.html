@@ -87,8 +87,8 @@ input,select{width:100%;border:1px solid rgba(83,190,235,.28);border-radius:11px
 (function () {
   "use strict";
   var STORAGE_KEY = "danceClassLedger.v1";
-  var DEFAULT_INSTITUTIONS = ["AS", "西美", "META", "i5", "洋湖实验", "跳动全城（吾悦）", "跳个街舞", "跳动全城（凯德壹）", "谢业", "跳動私教", "PY"];
-  var DEFAULT_RATES = { "跳个街舞": 100, "跳动全城（凯德壹）": 120, "跳動私教": 120, "PY": 80 };
+  var DEFAULT_INSTITUTIONS = ["AS", "西美", "META", "i5", "洋湖实验", "跳动全城（吾悦）", "跳个街舞", "跳动全城（凯德壹）", "谢业", "跳動私教", "PY", "XKING"];
+  var DEFAULT_RATES = { "跳个街舞": 100, "跳动全城（凯德壹）": 120, "跳動私教": 120, "PY": 80, "XKING": 100 };
   var DEFAULT_PAY_DAYS = {
     "META": 1,
     "AS": 15,
@@ -100,10 +100,11 @@ input,select{width:100%;border:1px solid rgba(83,190,235,.28);border-radius:11px
     "洋湖实验": 31,
     "跳个街舞": 15,
     "PY": 31,
-    "跳動私教": 18
+    "跳動私教": 18,
+    "XKING": 15
   };
   var INSTITUTION_ALIASES = { "长郡外国语实验": "跳动全城（吾悦）", "長郡外國語實驗": "跳动全城（吾悦）", "洋湖實驗": "洋湖实验", "新私教": "跳動私教" };
-  function canonicalInstitutionName(name) { var text = String(name || "").replace(/\s+/g, " ").trim(); return INSTITUTION_ALIASES[text] || text; }
+  function canonicalInstitutionName(name) { var text = String(name || "").replace(/\s+/g, " ").trim(); if (/^xking$/i.test(text)) return "XKING"; return INSTITUTION_ALIASES[text] || text; }
   var state = loadState();
   var el = {
     month: document.getElementById("calendar-month"),
@@ -147,6 +148,7 @@ input,select{width:100%;border:1px solid rgba(83,190,235,.28);border-radius:11px
       Object.keys(DEFAULT_PAY_DAYS).forEach(function (name) { data.payDays[name] = DEFAULT_PAY_DAYS[name]; });
       data.payDayRulesV2206 = true;
     }
+    if (data.payDays.XKING === undefined || data.payDays.XKING === null) data.payDays.XKING = 15;
     return data;
   }
   function emptyState() { return { records: [], institutions: DEFAULT_INSTITUTIONS.slice(), rates: Object.assign({}, DEFAULT_RATES), payDays: Object.assign({}, DEFAULT_PAY_DAYS), payDayRulesV2206: true }; }
@@ -169,6 +171,7 @@ input,select{width:100%;border:1px solid rgba(83,190,235,.28);border-radius:11px
       if (text === name || text.indexOf(name) === 0) return name;
     }
     if (/^洋湖(?:实验|實驗)/.test(text)) return "洋湖实验";
+    if (/^xking/i.test(text)) return "XKING";
     if (/^HUK东/i.test(text)) return "HUK 世茂店";
     if (/^HUK西/i.test(text)) return "HUK 河西店";
     if (/^OD/i.test(text)) return "O-DOG";
@@ -423,7 +426,7 @@ input,select{width:100%;border:1px solid rgba(83,190,235,.28);border-radius:11px
   window.addEventListener("storage", function (event) { if (event.key === STORAGE_KEY) { state = loadState(); render(); renderRegularSalary(); } if (event.key === "myDailySchedule.v3") renderRegularSalary(); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { state = loadState(); render(); renderRegularSalary(); } });
   var updateButton = document.createElement("button"); updateButton.className = "manual-update"; updateButton.type = "button"; updateButton.textContent = "🔄 更新"; updateButton.addEventListener("click", async function () { updateButton.disabled = true; updateButton.textContent = "更新中…"; try { if ("serviceWorker" in navigator) { var reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.unregister(); } if (window.caches) { var keys = await caches.keys(); await Promise.all(keys.filter(function (key) { return key.indexOf("dance-class-ledger-") === 0; }).map(function (key) { return caches.delete(key); })); } } catch (error) {} var target = new URL(location.href); target.searchParams.set("manual-update", String(Date.now())); location.replace(target.toString()); }); document.body.appendChild(updateButton);
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=28", { updateViaCache: "none" }).catch(function () {});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=29", { updateViaCache: "none" }).catch(function () {});
   el.month.value = monthText();
   el.payMonth.value = shiftMonthText(monthText(), 1);
   render();
