@@ -1,0 +1,6 @@
+{
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "apkUrl": "https://lichangfeng.github.io/my-schedule/ledger/daily/android/daily-expense-auto.apk",
+  "notes": "新增在线更新检查；修复微信转账成功页识别；新增未识别支付页诊断。"
+}
