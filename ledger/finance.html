@@ -371,8 +371,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.21.4";
-  var APP_BUILD = "12-04 11:39";
+  var APP_VERSION = "2.21.5";
+  var APP_BUILD = "12-04 11:43";
   var STORAGE_KEY = "monthEndLedger.v1";
   var COLORS = ["#0f766e","#2563eb","#7c3aed","#db2777","#ea580c","#ca8a04","#0891b2","#16a34a","#9333ea","#dc2626"];
   var DEFAULT_EXPENSE = ["餐饮","交通","充值缴费","医疗","服饰","家居","数码电器","订阅","日用百货","娱乐","其他"];
@@ -1082,7 +1082,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   document.getElementById("import-flows-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); var list=Array.isArray(d)?d:d.transactions; if(!Array.isArray(list)) throw new Error("缺少 transactions"); var imported=importTransactions(list); showToast("已合并导入 "+imported+" 笔流水"); el.batchStatus.textContent="已合并导入 "+imported+" 笔流水。"; }catch(err){ alert("无法导入流水 JSON"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("import-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(d && Array.isArray(d.transactions) && !Array.isArray(d.accounts)){ var imported=importTransactions(d.transactions); showToast("已合并导入 "+imported+" 笔流水"); } else { if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.categories)) throw new Error("格式錯誤"); if(!confirm("导入会覆盖目前数据，确定？"))return; state=d; saveState(); renderAll(); showToast("备份已导入"); } }catch(err){ alert("无法导入：JSON 格式不正确"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("manual-update").addEventListener("click", function(){ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); if (window.caches) caches.keys().then(function(keys){ keys.filter(function(k){return /ledger|finance|month/i.test(k);}).forEach(function(k){caches.delete(k);}); }); setTimeout(function(){ location.replace("?v="+Date.now()); }, 300); });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=93", { updateViaCache: "none" }).catch(function(){});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=94", { updateViaCache: "none" }).catch(function(){});
   window.__monthEndLedgerDebug = { parseBillRawText: parseBillRawText, parseCcbRawText: parseCcbRawText, guessCategoryName: guessCategoryName, monthTotals: monthTotals, recurringMonthTotal: recurringMonthTotal, recurringMonthRows: recurringMonthRows, classSalaryForMonth: classSalaryForMonth, bookClassIncome: bookClassIncome, dailySummary: dailySummary, parseGenericCsvBill: parseGenericCsvBill, creditSummary: creditSummary, payChannelLabel: payChannelLabel, transferTotals: transferTotals, migrateRentAndDeposit: migrateRentAndDeposit, plannedIncomeList: plannedIncomeList, receivePlannedIncome: receivePlannedIncome, incomeRuleList: incomeRuleList, findIncomeRule: findIncomeRule, applyIncomeRulesToExisting: applyIncomeRulesToExisting, state: function () { return state; } };
   el.versionLabel.textContent = "v" + APP_VERSION + (APP_BUILD && APP_BUILD.indexOf("__") < 0 ? "（" + APP_BUILD + "）" : "");
   el.txDate.value = todayText(); if (el.dailyDate) el.dailyDate.value = todayText(); if (el.recStart) el.recStart.value = todayText(); if (el.planDate) el.planDate.value = todayText(); el.amortStart.value = ui.year + "-" + pad(ui.month); el.yearPicker.value = ui.year; el.monthPicker.value = ui.year + "-" + pad(ui.month);
@@ -1656,9 +1656,21 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
         if (rc) { var r2 = row(rc); r2.repaid += num(t.amount); if (inMonth) r2.repaidMonth += num(t.amount); }
       }
     });
-    var rows = Object.keys(map).map(function (k) { return map[k]; }).filter(function (r) { return r.spend > 0 || r.repaid > 0; })
-      .sort(function (a, b) { return (b.spend - b.repaid) - (a.spend - a.repaid); });
-    rows.forEach(function (r) { r.owing = Math.round((r.spend - r.repaid) * 100) / 100; });
+    var rows = Object.keys(map).map(function (k) { return map[k]; }).filter(function (r) { return r.spend > 0 || r.repaid > 0; });
+    var authoritativeOwed = {};
+    (state.debts || []).forEach(function (d) {
+      var name = String(d && d.name || '');
+      var ch = /美团月付|美團月付/.test(name) ? '美團月付' : (/花呗|花唄/.test(name) ? '花唄' : (/借呗|借唄/.test(name) ? '借唄' : (/抖音月付/.test(name) ? '抖音月付' : '')));
+      if (!ch) return;
+      var unpaid = (d.plan || []).filter(function (p) { return !p.paid; }).reduce(function (sum, p) { return sum + num(p.amount); }, 0);
+      authoritativeOwed[ch] = Math.round((unpaid > 0 ? unpaid : num(d.total)) * 100) / 100;
+    });
+    rows.forEach(function (r) {
+      r.owing = Object.prototype.hasOwnProperty.call(authoritativeOwed, r.channel)
+        ? authoritativeOwed[r.channel]
+        : Math.round(Math.max(0, r.spend - r.repaid) * 100) / 100;
+    });
+    rows.sort(function (a, b) { return b.owing - a.owing; });
     return { rows: rows, owing: rows.reduce(function (s, r) { return s + Math.max(0, r.owing); }, 0), spendMonth: rows.reduce(function (s, r) { return s + r.spendMonth; }, 0), repaidMonth: rows.reduce(function (s, r) { return s + r.repaidMonth; }, 0) };
   }
   function renderCreditSummary() {
@@ -1672,7 +1684,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     }
     el.creditSummary.innerHTML =
       '<div class="summary-grid">' +
-        '<div class="summary-card"><span>應還款合計</span><strong class="bad">' + money(c.owing) + '</strong><small>累計消費 − 累計已還</small></div>' +
+        '<div class="summary-card"><span>應還款合計</span><strong class="bad">' + money(c.owing) + '</strong><small>已排定負債計劃；其他管道按累計消費−已還</small></div>' +
         '<div class="summary-card"><span>' + monthLabel(month) + '新增（信用消費）</span><strong>' + money(m.spendMonth) + '</strong><small>已計入當月支出，未扣現金</small></div>' +
         '<div class="summary-card"><span>' + monthLabel(month) + '已還</span><strong class="good">' + money(m.repaidMonth) + '</strong><small>從現金帳戶扣款</small></div>' +
         '<div class="summary-card"><span>管道數</span><strong>' + c.rows.length + ' 個</strong><small>' + c.rows.map(function (r) { return esc(r.channel); }).join("、") + '</small></div>' +
