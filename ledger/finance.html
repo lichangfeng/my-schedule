@@ -371,8 +371,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.21.8";
-  var APP_BUILD = "12-04 11:53";
+  var APP_VERSION = "2.21.9";
+  var APP_BUILD = "12-04 11:55";
   var STORAGE_KEY = "monthEndLedger.v1";
   var COLORS = ["#0f766e","#2563eb","#7c3aed","#db2777","#ea580c","#ca8a04","#0891b2","#16a34a","#9333ea","#dc2626"];
   var DEFAULT_EXPENSE = ["餐饮","交通","充值缴费","医疗","服饰","家居","数码电器","订阅","日用百货","娱乐","其他"];
@@ -578,7 +578,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   function loadState() {
     try {
       var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); return brandNew; }
+      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); return brandNew; }
       var base = defaultState();
       parsed.accounts = Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : base.accounts;
       parsed.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories;
@@ -612,9 +612,10 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       repairPlatformDuplicatePaymentsV2216(parsed);
       repairFamilyTransfersNovV2217(parsed);
       repairWechatNov3V2218(parsed);
+      repairAlipayNov3V2219(parsed);
       migrateLegacyState(parsed);
       return parsed;
-    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); return fallback; }
+    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); return fallback; }
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function findAccount(id) { return state.accounts.filter(function(a){ return a.id === id; })[0] || null; }
@@ -1085,7 +1086,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   document.getElementById("import-flows-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); var list=Array.isArray(d)?d:d.transactions; if(!Array.isArray(list)) throw new Error("缺少 transactions"); var imported=importTransactions(list); showToast("已合并导入 "+imported+" 笔流水"); el.batchStatus.textContent="已合并导入 "+imported+" 笔流水。"; }catch(err){ alert("无法导入流水 JSON"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("import-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(d && Array.isArray(d.transactions) && !Array.isArray(d.accounts)){ var imported=importTransactions(d.transactions); showToast("已合并导入 "+imported+" 笔流水"); } else { if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.categories)) throw new Error("格式錯誤"); if(!confirm("导入会覆盖目前数据，确定？"))return; state=d; saveState(); renderAll(); showToast("备份已导入"); } }catch(err){ alert("无法导入：JSON 格式不正确"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("manual-update").addEventListener("click", function(){ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); if (window.caches) caches.keys().then(function(keys){ keys.filter(function(k){return /ledger|finance|month/i.test(k);}).forEach(function(k){caches.delete(k);}); }); setTimeout(function(){ location.replace("?v="+Date.now()); }, 300); });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=97", { updateViaCache: "none" }).catch(function(){});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=98", { updateViaCache: "none" }).catch(function(){});
   window.__monthEndLedgerDebug = { parseBillRawText: parseBillRawText, parseCcbRawText: parseCcbRawText, guessCategoryName: guessCategoryName, monthTotals: monthTotals, recurringMonthTotal: recurringMonthTotal, recurringMonthRows: recurringMonthRows, classSalaryForMonth: classSalaryForMonth, bookClassIncome: bookClassIncome, dailySummary: dailySummary, parseGenericCsvBill: parseGenericCsvBill, creditSummary: creditSummary, payChannelLabel: payChannelLabel, transferTotals: transferTotals, migrateRentAndDeposit: migrateRentAndDeposit, plannedIncomeList: plannedIncomeList, receivePlannedIncome: receivePlannedIncome, incomeRuleList: incomeRuleList, findIncomeRule: findIncomeRule, applyIncomeRulesToExisting: applyIncomeRulesToExisting, state: function () { return state; } };
   el.versionLabel.textContent = "v" + APP_VERSION + (APP_BUILD && APP_BUILD.indexOf("__") < 0 ? "（" + APP_BUILD + "）" : "");
   el.txDate.value = todayText(); if (el.dailyDate) el.dailyDate.value = todayText(); if (el.recStart) el.recStart.value = todayText(); if (el.planDate) el.planDate.value = todayText(); el.amortStart.value = ui.year + "-" + pad(ui.month); el.yearPicker.value = ui.year; el.monthPicker.value = ui.year + "-" + pad(ui.month);
@@ -1975,6 +1976,39 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       target.wechatNov3RepairV2218 = true;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
     } catch (e) { target.wechatNov3RepairV2218Error = String(e && e.message || e); }
+    return target;
+  }
+
+  /* 補登 2026-11-03～04 支付寶缺漏流水 5 筆 */
+  function repairAlipayNov3V2219(target) {
+    if (!target || target.alipayNov3RepairV2219) return target;
+    try {
+      var rows = [
+        { dt: '2026-11-04', amount: 2.00, category: '交通', note: '长沙公交-150路-湘A05503D', key: 'alipay|manual|2026-11-04|1012|2.00' },
+        { dt: '2026-11-03', amount: 4.50, category: '交通', note: '地铁-湘江新城', key: 'alipay|manual|2026-11-03|1632|4.50' },
+        { dt: '2026-11-03', amount: 4.50, category: '交通', note: '地铁-碧沙湖(恰同学少年广场)', key: 'alipay|manual|2026-11-03|1623|4.50' },
+        { dt: '2026-11-03', amount: 32.90, category: '日用百货', note: '【官旗同款】海昌隐形眼镜护理液', key: 'alipay|manual|2026-11-03|1325|32.90' },
+        { dt: '2026-11-03', amount: 5.00, category: '交通', note: '哈啰助力车骑行', key: 'alipay|manual|2026-11-03|0247|5.00' }
+      ];
+      var added = 0;
+      rows.forEach(function (r) {
+        var exists = (target.transactions || []).some(function (t) {
+          return t.originOrderId === r.key || (String(t.dt || '').slice(0, 10) === r.dt && Math.abs(num(t.amount) - r.amount) < 0.005 && t.type === 'expense' && String(t.note || '').indexOf(r.note) >= 0);
+        });
+        if (exists) return;
+        var cat = ensureCategoryOn(target, r.category, 'expense');
+        if (!cat) return;
+        target.transactions.push({ id: uid('tx'), dt: r.dt, amount: r.amount, type: 'expense', categoryId: cat.id, accountId: '', note: r.note + '（支付寶補登）', source: 'alipay', originOrderId: r.key, pay: '支付宝', accountHint: '支付宝' });
+        var p = r.dt.split('-');
+        var row = (target.summaries || []).filter(function (x) { return Number(x.year) === Number(p[0]) && Number(x.month) === Number(p[1]) && x.categoryId === cat.id; })[0];
+        if (!row) { row = { id: uid('sum'), year: Number(p[0]), month: Number(p[1]), categoryId: cat.id, amount: 0, note: '支付寶缺漏補登' }; target.summaries.push(row); }
+        row.amount = Math.round((num(row.amount) + r.amount) * 100) / 100;
+        added++;
+      });
+      target.alipayNov3AddedV2219 = added;
+      target.alipayNov3RepairV2219 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.alipayNov3RepairV2219Error = String(e && e.message || e); }
     return target;
   }
 
