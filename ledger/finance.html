@@ -371,8 +371,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.21.0";
-  var APP_BUILD = "12-04 11:29";
+  var APP_VERSION = "2.21.4";
+  var APP_BUILD = "12-04 11:39";
   var STORAGE_KEY = "monthEndLedger.v1";
   var COLORS = ["#0f766e","#2563eb","#7c3aed","#db2777","#ea580c","#ca8a04","#0891b2","#16a34a","#9333ea","#dc2626"];
   var DEFAULT_EXPENSE = ["餐饮","交通","充值缴费","医疗","服饰","家居","数码电器","订阅","日用百货","娱乐","其他"];
@@ -380,49 +380,15 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   var DEFAULT_ACCOUNTS = ["支付宝","微信","建设银行储蓄卡","现金"];
   /* 預設負債資料（依使用者提供，2026-10 還款計劃）；只在使用者尚未有負債資料時自動載入一次 */
   var SEED_DEBTS = {
-    "totalDebt": 12960.91,
+    "totalDebt": 8077.97,
     "debtList": [
       {
         "name": "借呗",
-        "total": 1981.49,
-        "unBooked": 147.65,
+        "total": 5260.81,
+        "principal": 5038.99,
+        "unBooked": 0,
+        "note": "剩餘本金 5,038.99；剩餘 5 期合計 5,260.81（2026-12-04 更新）",
         "plan": [
-          {
-            "period": "2026-11",
-            "date": "2026-11-08",
-            "amount": 695.88
-          },
-          {
-            "period": "2026-12",
-            "date": "2026-12-08",
-            "amount": 284.49
-          },
-          {
-            "period": "2027-01",
-            "date": "2027-01-08",
-            "amount": 284.49
-          },
-          {
-            "period": "2027-02",
-            "date": "2027-02-08",
-            "amount": 284.49
-          },
-          {
-            "period": "2027-03",
-            "date": "2027-03-08",
-            "amount": 284.49
-          }
-        ]
-      },
-      {
-        "name": "花呗",
-        "principal": 8514.6,
-        "plan": [
-          {
-            "period": "2026-11",
-            "date": "2026-11-08",
-            "amount": 3586.71
-          },
           {
             "period": "2026-12",
             "date": "2026-12-08",
@@ -451,24 +417,44 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
         ]
       },
       {
-        "name": "美团月付",
-        "total": 2464.82,
+        "name": "花呗",
+        "total": 1199.54,
+        "principal": 1199.54,
         "unBooked": 0,
+        "note": "支付寶花唄全部待還 1,199.54（2026-12-04 更新）",
         "plan": [
           {
-            "period": "2026-11",
-            "date": "2026-11-18",
-            "amount": 821.61
-          },
-          {
             "period": "2026-12",
-            "date": "2026-12-18",
-            "amount": 821.61
+            "date": "2026-12-08",
+            "amount": 346.07
           },
           {
             "period": "2027-01",
-            "date": "2027-01-18",
-            "amount": 821.6
+            "date": "2027-01-08",
+            "amount": 284.49
+          },
+          {
+            "period": "2027-02",
+            "date": "2027-02-08",
+            "amount": 284.49
+          },
+          {
+            "period": "2027-03",
+            "date": "2027-03-08",
+            "amount": 284.49
+          }
+        ]
+      },
+      {
+        "name": "美团月付",
+        "total": 1617.62,
+        "unBooked": 0,
+        "note": "2026-12-18 待还 1,617.62（2026-12-04 更新）",
+        "plan": [
+          {
+            "period": "2026-12",
+            "date": "2026-12-18",
+            "amount": 1617.62
           }
         ]
       }
@@ -592,7 +578,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   function loadState() {
     try {
       var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); return brandNew; }
+      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); return brandNew; }
       var base = defaultState();
       parsed.accounts = Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : base.accounts;
       parsed.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories;
@@ -622,9 +608,10 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       migrateBalancesV33(parsed);
       migrateGroupTrainingV34(parsed);
       migrateBundledDec2026(parsed);
+      migrateDebtMeituanDec18V36(parsed);
       migrateLegacyState(parsed);
       return parsed;
-    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); return fallback; }
+    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); return fallback; }
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function findAccount(id) { return state.accounts.filter(function(a){ return a.id === id; })[0] || null; }
@@ -1095,7 +1082,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   document.getElementById("import-flows-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); var list=Array.isArray(d)?d:d.transactions; if(!Array.isArray(list)) throw new Error("缺少 transactions"); var imported=importTransactions(list); showToast("已合并导入 "+imported+" 笔流水"); el.batchStatus.textContent="已合并导入 "+imported+" 笔流水。"; }catch(err){ alert("无法导入流水 JSON"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("import-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(d && Array.isArray(d.transactions) && !Array.isArray(d.accounts)){ var imported=importTransactions(d.transactions); showToast("已合并导入 "+imported+" 笔流水"); } else { if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.categories)) throw new Error("格式錯誤"); if(!confirm("导入会覆盖目前数据，确定？"))return; state=d; saveState(); renderAll(); showToast("备份已导入"); } }catch(err){ alert("无法导入：JSON 格式不正确"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("manual-update").addEventListener("click", function(){ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); if (window.caches) caches.keys().then(function(keys){ keys.filter(function(k){return /ledger|finance|month/i.test(k);}).forEach(function(k){caches.delete(k);}); }); setTimeout(function(){ location.replace("?v="+Date.now()); }, 300); });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=89", { updateViaCache: "none" }).catch(function(){});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=93", { updateViaCache: "none" }).catch(function(){});
   window.__monthEndLedgerDebug = { parseBillRawText: parseBillRawText, parseCcbRawText: parseCcbRawText, guessCategoryName: guessCategoryName, monthTotals: monthTotals, recurringMonthTotal: recurringMonthTotal, recurringMonthRows: recurringMonthRows, classSalaryForMonth: classSalaryForMonth, bookClassIncome: bookClassIncome, dailySummary: dailySummary, parseGenericCsvBill: parseGenericCsvBill, creditSummary: creditSummary, payChannelLabel: payChannelLabel, transferTotals: transferTotals, migrateRentAndDeposit: migrateRentAndDeposit, plannedIncomeList: plannedIncomeList, receivePlannedIncome: receivePlannedIncome, incomeRuleList: incomeRuleList, findIncomeRule: findIncomeRule, applyIncomeRulesToExisting: applyIncomeRulesToExisting, state: function () { return state; } };
   el.versionLabel.textContent = "v" + APP_VERSION + (APP_BUILD && APP_BUILD.indexOf("__") < 0 ? "（" + APP_BUILD + "）" : "");
   el.txDate.value = todayText(); if (el.dailyDate) el.dailyDate.value = todayText(); if (el.recStart) el.recStart.value = todayText(); if (el.planDate) el.planDate.value = todayText(); el.amortStart.value = ui.year + "-" + pad(ui.month); el.yearPicker.value = ui.year; el.monthPicker.value = ui.year + "-" + pad(ui.month);
@@ -1777,6 +1764,114 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       target.bundledCcbV3Added = added;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
     } catch (e) { target.bundledCcbV3Error = String(e && e.message || e); }
+    return target;
+  }
+
+  /* 2026-12-04 使用者確認：美團月付 2026-12-18 待還 ¥1,617.62 */
+  function migrateDebtMeituanDec18V36(target) {
+    if (!target || target.debtMeituanDec18V36) return target;
+    try {
+      target.debts = Array.isArray(target.debts) ? target.debts : [];
+      var meituan = target.debts.filter(function (d) { return /美團月付|美团月付/.test(String(d && d.name || '')); })[0];
+      var newAmount = 1617.62;
+      if (!meituan) {
+        meituan = { id: uid('debt'), name: '美团月付', total: newAmount, principal: null, unBooked: 0, note: '2026-12-18 待还 1,617.62（2026-12-04 更新）', plan: [] };
+        target.debts.push(meituan);
+        target.debtTotal = Math.round((num(target.debtTotal) + newAmount) * 100) / 100;
+      } else {
+        var oldAmount = num(meituan.total);
+        var paidHistory = (meituan.plan || []).filter(function (p) { return p && p.paid && String(p.date || p.period || '') < '2026-12-18'; });
+        meituan.total = newAmount;
+        meituan.unBooked = 0;
+        meituan.note = '2026-12-18 待还 1,617.62（2026-12-04 更新）';
+        meituan.plan = paidHistory.concat([{ id: uid('dp'), period: '2026-12', date: '2026-12-18', amount: newAmount, paid: false, paidAt: '' }]);
+        meituan.updatedAt = new Date().toISOString();
+        if (target.debtTotal == null || target.debtTotal === '') {
+          target.debtTotal = target.debts.reduce(function (sum, d) { return sum + num(d.total); }, 0);
+        } else {
+          target.debtTotal = Math.round(Math.max(0, num(target.debtTotal) + newAmount - oldAmount) * 100) / 100;
+        }
+      }
+      var borrow = target.debts.filter(function (d) { return /借唄|借呗/.test(String(d && d.name || '')); })[0];
+      var borrowAmount = 5260.81;
+      if (!borrow) {
+        borrow = { id: uid('debt'), name: '借呗', total: borrowAmount, principal: 5038.99, unBooked: 0, note: '剩餘本金 5,038.99；剩餘 5 期合計 5,260.81（2026-12-04 更新）', plan: [] };
+        target.debts.push(borrow);
+        target.debtTotal = Math.round((num(target.debtTotal) + borrowAmount) * 100) / 100;
+      } else {
+        var oldBorrowAmount = num(borrow.total);
+        var borrowPaidHistory = (borrow.plan || []).filter(function (p) { return p && p.paid && String(p.date || p.period || '') < '2026-12-08'; });
+        borrow.total = borrowAmount;
+        borrow.principal = 5038.99;
+        borrow.unBooked = 0;
+        borrow.note = '剩餘本金 5,038.99；剩餘 5 期合計 5,260.81（2026-12-04 更新）';
+        borrow.plan = borrowPaidHistory.concat([
+          { id: uid('dp'), period: '2026-12', date: '2026-12-08', amount: 1050.99, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-01', date: '2027-01-08', amount: 1051.50, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-02', date: '2027-02-08', amount: 1052.11, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-03', date: '2027-03-08', amount: 1052.86, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-04', date: '2027-04-08', amount: 1053.35, paid: false, paidAt: '' }
+        ]);
+        borrow.updatedAt = new Date().toISOString();
+        if (target.debtTotal == null || target.debtTotal === '') {
+          target.debtTotal = target.debts.reduce(function (sum, d) { return sum + num(d.total); }, 0);
+        } else {
+          target.debtTotal = Math.round(Math.max(0, num(target.debtTotal) + borrowAmount - oldBorrowAmount) * 100) / 100;
+        }
+      }
+      var huabei = target.debts.filter(function (d) { return /花唄|花呗/.test(String(d && d.name || '')); })[0];
+      var huabeiAmount = 1199.54;
+      if (!huabei) {
+        huabei = { id: uid('debt'), name: '花呗', total: huabeiAmount, principal: huabeiAmount, unBooked: 0, note: '支付寶花唄全部待還 1,199.54（2026-12-04 更新）', plan: [] };
+        target.debts.push(huabei);
+        target.debtTotal = Math.round((num(target.debtTotal) + huabeiAmount) * 100) / 100;
+      } else {
+        var oldHuabeiAmount = num(huabei.total);
+        var huabeiPaidHistory = (huabei.plan || []).filter(function (p) { return p && p.paid && String(p.date || p.period || '') < '2026-12-08'; });
+        huabei.total = huabeiAmount;
+        huabei.principal = huabeiAmount;
+        huabei.unBooked = 0;
+        huabei.note = '支付寶花唄全部待還 1,199.54（2026-12-04 更新）';
+        huabei.plan = huabeiPaidHistory.concat([
+          { id: uid('dp'), period: '2026-12', date: '2026-12-08', amount: 346.07, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-01', date: '2027-01-08', amount: 284.49, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-02', date: '2027-02-08', amount: 284.49, paid: false, paidAt: '' },
+          { id: uid('dp'), period: '2027-03', date: '2027-03-08', amount: 284.49, paid: false, paidAt: '' }
+        ]);
+        huabei.updatedAt = new Date().toISOString();
+        if (target.debtTotal == null || target.debtTotal === '') {
+          target.debtTotal = target.debts.reduce(function (sum, d) { return sum + num(d.total); }, 0);
+        } else {
+          target.debtTotal = Math.round(Math.max(0, num(target.debtTotal) + huabeiAmount - oldHuabeiAmount) * 100) / 100;
+        }
+      }
+      target.snapshots = Array.isArray(target.snapshots) ? target.snapshots : [];
+      target.accounts = Array.isArray(target.accounts) ? target.accounts : [];
+      var wechat = target.accounts.filter(function (a) { return a.name === '微信'; })[0];
+      if (!wechat) { wechat = { id: uid('acc'), name: '微信', type: '微信' }; target.accounts.push(wechat); }
+      var wxSnap = target.snapshots.filter(function (x) { return Number(x.year) === 2026 && Number(x.month) === 12 && x.accountId === wechat.id; })[0];
+      if (!wxSnap) {
+        wxSnap = { id: uid('snap'), year: 2026, month: 12, accountId: wechat.id, balance: 475, note: '微信餘額（2026-12-04 使用者提供）' };
+        target.snapshots.push(wxSnap);
+      } else {
+        wxSnap.balance = 475;
+        wxSnap.note = '微信餘額（2026-12-04 使用者提供）';
+      }
+      target.decWechatBalanceV37 = 475;
+      var ccb = target.accounts.filter(function (a) { return /建设银行储蓄卡|建設銀行儲蓄卡/.test(String(a.name || '')); })[0];
+      if (!ccb) { ccb = { id: uid('acc'), name: '建设银行储蓄卡', type: '建设银行储蓄卡' }; target.accounts.push(ccb); }
+      var ccbSnap = target.snapshots.filter(function (x) { return Number(x.year) === 2026 && Number(x.month) === 12 && x.accountId === ccb.id; })[0];
+      if (!ccbSnap) {
+        ccbSnap = { id: uid('snap'), year: 2026, month: 12, accountId: ccb.id, balance: 400, note: '建行餘額約 400（2026-12-04 使用者提供）' };
+        target.snapshots.push(ccbSnap);
+      } else {
+        ccbSnap.balance = 400;
+        ccbSnap.note = '建行餘額約 400（2026-12-04 使用者提供）';
+      }
+      target.decCcbBalanceV38 = 400;
+      target.debtMeituanDec18V36 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.debtMeituanDec18V36Error = String(e && e.message || e); }
     return target;
   }
 
