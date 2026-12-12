@@ -371,8 +371,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.21.22";
-  var APP_BUILD = "12-13 01:42";
+  var APP_VERSION = "2.21.23";
+  var APP_BUILD = "12-13 01:44";
   var STORAGE_KEY = "monthEndLedger.v1";
   var COLORS = ["#0f766e","#2563eb","#7c3aed","#db2777","#ea580c","#ca8a04","#0891b2","#16a34a","#9333ea","#dc2626"];
   var DEFAULT_EXPENSE = ["餐饮","交通","充值缴费","医疗","服饰","家居","数码电器","订阅","日用百货","娱乐","其他"];
@@ -574,7 +574,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   function loadState() {
     try {
       var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); migrateMetaAdvanceSalaryV22110(brandNew); migrateSavingsGoal5To7WanV22111(brandNew); migrateDebtSchedulesDec11V22112(brandNew); migrateBundledDec11V22113(brandNew); repairManualSpendingDec11V22116(brandNew); repairApproxSpendingNotesV22117(brandNew); updateCcbBalanceDec13V22119(brandNew); updateWechatI5DecV22120(brandNew); repairPyWendyIncomeV22121(brandNew); repairI5SalaryDateV22122(brandNew); return brandNew; }
+      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); migrateMetaAdvanceSalaryV22110(brandNew); migrateSavingsGoal5To7WanV22111(brandNew); migrateDebtSchedulesDec11V22112(brandNew); migrateBundledDec11V22113(brandNew); repairManualSpendingDec11V22116(brandNew); repairApproxSpendingNotesV22117(brandNew); updateCcbBalanceDec13V22119(brandNew); updateWechatI5DecV22120(brandNew); repairPyWendyIncomeV22121(brandNew); repairI5SalaryDateV22122(brandNew); addXieyeArrearsPlanV22123(brandNew); return brandNew; }
       var base = defaultState();
       parsed.accounts = Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : base.accounts;
       parsed.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories;
@@ -619,9 +619,10 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       updateWechatI5DecV22120(parsed);
       repairPyWendyIncomeV22121(parsed);
       repairI5SalaryDateV22122(parsed);
+      addXieyeArrearsPlanV22123(parsed);
       migrateLegacyState(parsed);
       return parsed;
-    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); migrateMetaAdvanceSalaryV22110(fallback); migrateSavingsGoal5To7WanV22111(fallback); migrateDebtSchedulesDec11V22112(fallback); migrateBundledDec11V22113(fallback); repairManualSpendingDec11V22116(fallback); repairApproxSpendingNotesV22117(fallback); updateCcbBalanceDec13V22119(fallback); updateWechatI5DecV22120(fallback); repairPyWendyIncomeV22121(fallback); repairI5SalaryDateV22122(fallback); return fallback; }
+    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); migrateMetaAdvanceSalaryV22110(fallback); migrateSavingsGoal5To7WanV22111(fallback); migrateDebtSchedulesDec11V22112(fallback); migrateBundledDec11V22113(fallback); repairManualSpendingDec11V22116(fallback); repairApproxSpendingNotesV22117(fallback); updateCcbBalanceDec13V22119(fallback); updateWechatI5DecV22120(fallback); repairPyWendyIncomeV22121(fallback); repairI5SalaryDateV22122(fallback); addXieyeArrearsPlanV22123(fallback); return fallback; }
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function findAccount(id) { return state.accounts.filter(function(a){ return a.id === id; })[0] || null; }
@@ -1092,7 +1093,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   document.getElementById("import-flows-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); var list=Array.isArray(d)?d:d.transactions; if(!Array.isArray(list)) throw new Error("缺少 transactions"); var imported=importTransactions(list); showToast("已合并导入 "+imported+" 笔流水"); el.batchStatus.textContent="已合并导入 "+imported+" 笔流水。"; }catch(err){ alert("无法导入流水 JSON"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("import-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(d && Array.isArray(d.transactions) && !Array.isArray(d.accounts)){ var imported=importTransactions(d.transactions); showToast("已合并导入 "+imported+" 笔流水"); } else { if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.categories)) throw new Error("格式錯誤"); if(!confirm("导入会覆盖目前数据，确定？"))return; state=d; saveState(); renderAll(); showToast("备份已导入"); } }catch(err){ alert("无法导入：JSON 格式不正确"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("manual-update").addEventListener("click", function(){ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); if (window.caches) caches.keys().then(function(keys){ keys.filter(function(k){return /ledger|finance|month/i.test(k);}).forEach(function(k){caches.delete(k);}); }); setTimeout(function(){ location.replace("?v="+Date.now()); }, 300); });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=111", { updateViaCache: "none" }).catch(function(){});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=112", { updateViaCache: "none" }).catch(function(){});
   window.__monthEndLedgerDebug = { parseBillRawText: parseBillRawText, parseCcbRawText: parseCcbRawText, guessCategoryName: guessCategoryName, monthTotals: monthTotals, recurringMonthTotal: recurringMonthTotal, recurringMonthRows: recurringMonthRows, classSalaryForMonth: classSalaryForMonth, bookClassIncome: bookClassIncome, dailySummary: dailySummary, parseGenericCsvBill: parseGenericCsvBill, creditSummary: creditSummary, payChannelLabel: payChannelLabel, transferTotals: transferTotals, migrateRentAndDeposit: migrateRentAndDeposit, plannedIncomeList: plannedIncomeList, receivePlannedIncome: receivePlannedIncome, incomeRuleList: incomeRuleList, findIncomeRule: findIncomeRule, applyIncomeRulesToExisting: applyIncomeRulesToExisting, state: function () { return state; } };
   el.versionLabel.textContent = "v" + APP_VERSION + (APP_BUILD && APP_BUILD.indexOf("__") < 0 ? "（" + APP_BUILD + "）" : "");
   el.txDate.value = todayText(); if (el.dailyDate) el.dailyDate.value = todayText(); if (el.recStart) el.recStart.value = todayText(); if (el.planDate) el.planDate.value = todayText(); el.amortStart.value = ui.year + "-" + pad(ui.month); el.yearPicker.value = ui.year; el.monthPicker.value = ui.year + "-" + pad(ui.month);
@@ -2270,6 +2271,21 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       target.i5SalaryDateV22122 = true;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
     } catch (e) { target.i5SalaryDateV22122Error = String(e && e.message || e); }
+    return target;
+  }
+
+  /* 謝業承諾補發10月少發的1節課 ¥200；收到前只列入預計收入 */
+  function addXieyeArrearsPlanV22123(target) {
+    if (!target || target.xieyeArrearsPlanV22123) return target;
+    try {
+      target.plannedIncome = Array.isArray(target.plannedIncome) ? target.plannedIncome : [];
+      var exists = target.plannedIncome.some(function (p) { return p && (p.trackingKey === 'xieye-arrears-2026-10-200' || (/謝業|谢业/.test(String(p.name || '')) && Math.abs(num(p.amount) - 200) < 0.005 && /補發|补发/.test(String(p.name || '') + String(p.note || '')))); });
+      if (!exists) {
+        target.plannedIncome.push({ id: uid('plan'), name: '谢业补发10月少发1节课', amount: 200, expectDate: '2026-12-15', categoryName: '課時費', note: '10月谢业3节应发¥600，已收到¥400，本次补发1节¥200（使用者确认）', received: false, txId: '', trackingKey: 'xieye-arrears-2026-10-200', createdAt: new Date().toISOString() });
+      }
+      target.xieyeArrearsPlanV22123 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.xieyeArrearsPlanV22123Error = String(e && e.message || e); }
     return target;
   }
 
