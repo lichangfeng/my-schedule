@@ -371,8 +371,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.21.27";
-  var APP_BUILD = "12-13 02:05";
+  var APP_VERSION = "2.21.29";
+  var APP_BUILD = "12-13 21:39";
   var STORAGE_KEY = "monthEndLedger.v1";
   var COLORS = ["#0f766e","#2563eb","#7c3aed","#db2777","#ea580c","#ca8a04","#0891b2","#16a34a","#9333ea","#dc2626"];
   var DEFAULT_EXPENSE = ["餐饮","交通","充值缴费","医疗","服饰","家居","数码电器","订阅","日用百货","娱乐","其他"];
@@ -574,7 +574,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   function loadState() {
     try {
       var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); migrateMetaAdvanceSalaryV22110(brandNew); migrateSavingsGoal5To7WanV22111(brandNew); migrateDebtSchedulesDec11V22112(brandNew); migrateBundledDec11V22113(brandNew); repairManualSpendingDec11V22116(brandNew); repairApproxSpendingNotesV22117(brandNew); updateCcbBalanceDec13V22119(brandNew); updateWechatI5DecV22120(brandNew); repairPyWendyIncomeV22121(brandNew); repairI5SalaryDateV22122(brandNew); addXieyeArrearsPlanV22123(brandNew); addDecemberElectricityV22124(brandNew); addPhoneTopup10V22125(brandNew); repairElectricityUnpaidV22126(brandNew); moveGroupTrainingToJanV22127(brandNew); return brandNew; }
+      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); migrateMetaAdvanceSalaryV22110(brandNew); migrateSavingsGoal5To7WanV22111(brandNew); migrateDebtSchedulesDec11V22112(brandNew); migrateBundledDec11V22113(brandNew); repairManualSpendingDec11V22116(brandNew); repairApproxSpendingNotesV22117(brandNew); updateCcbBalanceDec13V22119(brandNew); updateWechatI5DecV22120(brandNew); repairPyWendyIncomeV22121(brandNew); repairI5SalaryDateV22122(brandNew); addXieyeArrearsPlanV22123(brandNew); addDecemberElectricityV22124(brandNew); addPhoneTopup10V22125(brandNew); repairElectricityUnpaidV22126(brandNew); moveGroupTrainingToJanV22127(brandNew); addDailySpendingDec13V22128(brandNew); repairDailySpendingDec13V22129(brandNew); return brandNew; }
       var base = defaultState();
       parsed.accounts = Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : base.accounts;
       parsed.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories;
@@ -624,9 +624,11 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       addPhoneTopup10V22125(parsed);
       repairElectricityUnpaidV22126(parsed);
       moveGroupTrainingToJanV22127(parsed);
+      addDailySpendingDec13V22128(parsed);
+      repairDailySpendingDec13V22129(parsed);
       migrateLegacyState(parsed);
       return parsed;
-    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); migrateMetaAdvanceSalaryV22110(fallback); migrateSavingsGoal5To7WanV22111(fallback); migrateDebtSchedulesDec11V22112(fallback); migrateBundledDec11V22113(fallback); repairManualSpendingDec11V22116(fallback); repairApproxSpendingNotesV22117(fallback); updateCcbBalanceDec13V22119(fallback); updateWechatI5DecV22120(fallback); repairPyWendyIncomeV22121(fallback); repairI5SalaryDateV22122(fallback); addXieyeArrearsPlanV22123(fallback); addDecemberElectricityV22124(fallback); addPhoneTopup10V22125(fallback); repairElectricityUnpaidV22126(fallback); moveGroupTrainingToJanV22127(fallback); return fallback; }
+    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); migrateMetaAdvanceSalaryV22110(fallback); migrateSavingsGoal5To7WanV22111(fallback); migrateDebtSchedulesDec11V22112(fallback); migrateBundledDec11V22113(fallback); repairManualSpendingDec11V22116(fallback); repairApproxSpendingNotesV22117(fallback); updateCcbBalanceDec13V22119(fallback); updateWechatI5DecV22120(fallback); repairPyWendyIncomeV22121(fallback); repairI5SalaryDateV22122(fallback); addXieyeArrearsPlanV22123(fallback); addDecemberElectricityV22124(fallback); addPhoneTopup10V22125(fallback); repairElectricityUnpaidV22126(fallback); moveGroupTrainingToJanV22127(fallback); addDailySpendingDec13V22128(fallback); repairDailySpendingDec13V22129(fallback); return fallback; }
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function findAccount(id) { return state.accounts.filter(function(a){ return a.id === id; })[0] || null; }
@@ -1097,7 +1099,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   document.getElementById("import-flows-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); var list=Array.isArray(d)?d:d.transactions; if(!Array.isArray(list)) throw new Error("缺少 transactions"); var imported=importTransactions(list); showToast("已合并导入 "+imported+" 笔流水"); el.batchStatus.textContent="已合并导入 "+imported+" 笔流水。"; }catch(err){ alert("无法导入流水 JSON"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("import-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(d && Array.isArray(d.transactions) && !Array.isArray(d.accounts)){ var imported=importTransactions(d.transactions); showToast("已合并导入 "+imported+" 笔流水"); } else { if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.categories)) throw new Error("格式錯誤"); if(!confirm("导入会覆盖目前数据，确定？"))return; state=d; saveState(); renderAll(); showToast("备份已导入"); } }catch(err){ alert("无法导入：JSON 格式不正确"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("manual-update").addEventListener("click", function(){ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); if (window.caches) caches.keys().then(function(keys){ keys.filter(function(k){return /ledger|finance|month/i.test(k);}).forEach(function(k){caches.delete(k);}); }); setTimeout(function(){ location.replace("?v="+Date.now()); }, 300); });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=116", { updateViaCache: "none" }).catch(function(){});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=118", { updateViaCache: "none" }).catch(function(){});
   window.__monthEndLedgerDebug = { parseBillRawText: parseBillRawText, parseCcbRawText: parseCcbRawText, guessCategoryName: guessCategoryName, monthTotals: monthTotals, recurringMonthTotal: recurringMonthTotal, recurringMonthRows: recurringMonthRows, classSalaryForMonth: classSalaryForMonth, bookClassIncome: bookClassIncome, dailySummary: dailySummary, parseGenericCsvBill: parseGenericCsvBill, creditSummary: creditSummary, payChannelLabel: payChannelLabel, transferTotals: transferTotals, migrateRentAndDeposit: migrateRentAndDeposit, plannedIncomeList: plannedIncomeList, receivePlannedIncome: receivePlannedIncome, incomeRuleList: incomeRuleList, findIncomeRule: findIncomeRule, applyIncomeRulesToExisting: applyIncomeRulesToExisting, state: function () { return state; } };
   el.versionLabel.textContent = "v" + APP_VERSION + (APP_BUILD && APP_BUILD.indexOf("__") < 0 ? "（" + APP_BUILD + "）" : "");
   el.txDate.value = todayText(); if (el.dailyDate) el.dailyDate.value = todayText(); if (el.recStart) el.recStart.value = todayText(); if (el.planDate) el.planDate.value = todayText(); el.amortStart.value = ui.year + "-" + pad(ui.month); el.yearPicker.value = ui.year; el.monthPicker.value = ui.year + "-" + pad(ui.month);
@@ -2375,6 +2377,60 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       target.groupTrainingJanV22127 = true;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
     } catch (e) { target.groupTrainingJanV22127Error = String(e && e.message || e); }
+    return target;
+  }
+
+  /* 2026-12-13 今日8筆花銷合計 ¥84.80（明細未分類） */
+  function addDailySpendingDec13V22128(target) {
+    if (!target || target.dailySpendingDec13V22128) return target;
+    try {
+      target.transactions = Array.isArray(target.transactions) ? target.transactions : [];
+      var tx = target.transactions.filter(function (t) { return t.originOrderId === 'manual|2026-12-13|daily|84.80'; })[0];
+      if (!tx) {
+        var cat = ensureCategoryOn(target, '其他', 'expense');
+        if (cat) {
+          target.transactions.push({ id: uid('tx'), dt: '2026-12-13', amount: 84.80, type: 'expense', categoryId: cat.id, accountId: '', note: '今日花銷：1.8＋3.6＋65＋3＋2.7＋2.5＋3.5＋2.7（未分類明細）', source: 'manual', originOrderId: 'manual|2026-12-13|daily|84.80', pay: '', accountHint: '' });
+          var row = (target.summaries || []).filter(function (x) { return Number(x.year) === 2026 && Number(x.month) === 12 && x.categoryId === cat.id; })[0];
+          if (!row) { row = { id: uid('sum'), year: 2026, month: 12, categoryId: cat.id, amount: 0, note: '12/13今日花銷' }; target.summaries.push(row); }
+          row.amount = Math.round((num(row.amount) + 84.80) * 100) / 100;
+        }
+      }
+      target.dailySpendingDec13V22128 = 84.80;
+      target.dailyLivingSpentDec13 = 84.80;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.dailySpendingDec13V22128Error = String(e && e.message || e); }
+    return target;
+  }
+
+  /* 2026-12-13 今日花銷更正：吃喝¥66＋交通¥19.80 */
+  function repairDailySpendingDec13V22129(target) {
+    if (!target || target.dailySpendingDec13V22129) return target;
+    try {
+      var old = (target.transactions || []).filter(function (t) { return t.originOrderId === 'manual|2026-12-13|daily|84.80'; })[0];
+      if (old) {
+        var oldP = String(old.dt).split('-');
+        var oldRow = (target.summaries || []).filter(function (x) { return Number(x.year) === Number(oldP[0]) && Number(x.month) === Number(oldP[1]) && x.categoryId === old.categoryId; })[0];
+        if (oldRow) oldRow.amount = Math.max(0, Math.round((num(oldRow.amount) - num(old.amount)) * 100) / 100);
+        target.transactions = target.transactions.filter(function (t) { return t !== old; });
+      }
+      var rows = [
+        { category: '餐饮', amount: 66, note: '今日吃喝（使用者更正）', key: 'manual|2026-12-13|food|66' },
+        { category: '交通', amount: 19.80, note: '今日交通：1.8＋3.6＋3＋2.7＋2.5＋3.5＋2.7', key: 'manual|2026-12-13|transport|19.80' }
+      ];
+      rows.forEach(function (r) {
+        var exists = (target.transactions || []).some(function (t) { return t.originOrderId === r.key; });
+        if (exists) return;
+        var cat = ensureCategoryOn(target, r.category, 'expense');
+        if (!cat) return;
+        target.transactions.push({ id: uid('tx'), dt: '2026-12-13', amount: r.amount, type: 'expense', categoryId: cat.id, accountId: '', note: r.note, source: 'manual', originOrderId: r.key, pay: '', accountHint: '' });
+        var row = (target.summaries || []).filter(function (x) { return Number(x.year) === 2026 && Number(x.month) === 12 && x.categoryId === cat.id; })[0];
+        if (!row) { row = { id: uid('sum'), year: 2026, month: 12, categoryId: cat.id, amount: 0, note: '12/13今日花銷' }; target.summaries.push(row); }
+        row.amount = Math.round((num(row.amount) + r.amount) * 100) / 100;
+      });
+      target.dailyLivingSpentDec13 = 85.80;
+      target.dailySpendingDec13V22129 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.dailySpendingDec13V22129Error = String(e && e.message || e); }
     return target;
   }
 
