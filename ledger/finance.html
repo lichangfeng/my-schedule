@@ -371,8 +371,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.21.47";
-  var APP_BUILD = "12-24 00:28";
+  var APP_VERSION = "2.21.49";
+  var APP_BUILD = "12-24 00:32";
   var STORAGE_KEY = "monthEndLedger.v1";
   var COLORS = ["#0f766e","#2563eb","#7c3aed","#db2777","#ea580c","#ca8a04","#0891b2","#16a34a","#9333ea","#dc2626"];
   var DEFAULT_EXPENSE = ["餐饮","交通","充值缴费","医疗","服饰","家居","数码电器","订阅","日用百货","娱乐","其他"];
@@ -574,7 +574,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   function loadState() {
     try {
       var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); migrateMetaAdvanceSalaryV22110(brandNew); migrateSavingsGoal5To7WanV22111(brandNew); migrateDebtSchedulesDec11V22112(brandNew); migrateBundledDec11V22113(brandNew); repairManualSpendingDec11V22116(brandNew); repairApproxSpendingNotesV22117(brandNew); updateCcbBalanceDec13V22119(brandNew); updateWechatI5DecV22120(brandNew); repairPyWendyIncomeV22121(brandNew); repairI5SalaryDateV22122(brandNew); addXieyeArrearsPlanV22123(brandNew); addDecemberElectricityV22124(brandNew); addPhoneTopup10V22125(brandNew); repairElectricityUnpaidV22126(brandNew); moveGroupTrainingToJanV22127(brandNew); addDailySpendingDec13V22128(brandNew); repairDailySpendingDec13V22129(brandNew); markDailySpendingApproxV22130(brandNew); addFamilyTransferDec13V22131(brandNew); addDailySpendingDec14V22132(brandNew); repairDec14DrinkCategoryV22133(brandNew); addDailySpendingDec15V22134(brandNew); addDec15SalariesV22135(brandNew); updateWeChatSalaryBalanceV22136(brandNew); applyDec16PaymentsV22137(brandNew); updateMeituanJan986V22138(brandNew); markYanghuFiniteV22139(brandNew); addWestSalaryDec16V22140(brandNew); addXieyeSalaryDec24V22141(brandNew); addJumpStreetSalaryDec24V22142(brandNew); addJumpGroupSalariesDec24V22143(brandNew); updateMeituanJan1073V22144(brandNew); updateBalancesDec24V22145(brandNew); deferXieyeArrearsJanV22146(brandNew); updateASAndYanghuScheduleV22147(brandNew); return brandNew; }
+      if (!parsed || typeof parsed !== "object") { var brandNew = defaultState(); seedDefaultDebts(brandNew); seedDefaultRecurring(brandNew); migrateRentAndDeposit(brandNew); migrateRepairBillsV28(brandNew); migrateBundledBills(brandNew); migrateBundledBillsV2(brandNew); migrateBundledCcbV3(brandNew); repairAlipayTrainRefundV2201(brandNew); migrateIncomeV29(brandNew); migrateIncomeV30(brandNew); migratePlanNoTxV31(brandNew); migrateRentCashV32(brandNew); migrateBalancesV33(brandNew); migrateGroupTrainingV34(brandNew); migrateBundledDec2026(brandNew); migrateDebtMeituanDec18V36(brandNew); repairPlatformDuplicatePaymentsV2216(brandNew); repairFamilyTransfersNovV2217(brandNew); repairWechatNov3V2218(brandNew); repairAlipayNov3V2219(brandNew); migrateMetaAdvanceSalaryV22110(brandNew); migrateSavingsGoal5To7WanV22111(brandNew); migrateDebtSchedulesDec11V22112(brandNew); migrateBundledDec11V22113(brandNew); repairManualSpendingDec11V22116(brandNew); repairApproxSpendingNotesV22117(brandNew); updateCcbBalanceDec13V22119(brandNew); updateWechatI5DecV22120(brandNew); repairPyWendyIncomeV22121(brandNew); repairI5SalaryDateV22122(brandNew); addXieyeArrearsPlanV22123(brandNew); addDecemberElectricityV22124(brandNew); addPhoneTopup10V22125(brandNew); repairElectricityUnpaidV22126(brandNew); moveGroupTrainingToJanV22127(brandNew); addDailySpendingDec13V22128(brandNew); repairDailySpendingDec13V22129(brandNew); markDailySpendingApproxV22130(brandNew); addFamilyTransferDec13V22131(brandNew); addDailySpendingDec14V22132(brandNew); repairDec14DrinkCategoryV22133(brandNew); addDailySpendingDec15V22134(brandNew); addDec15SalariesV22135(brandNew); updateWeChatSalaryBalanceV22136(brandNew); applyDec16PaymentsV22137(brandNew); updateMeituanJan986V22138(brandNew); markYanghuFiniteV22139(brandNew); addWestSalaryDec16V22140(brandNew); addXieyeSalaryDec24V22141(brandNew); addJumpStreetSalaryDec24V22142(brandNew); addJumpGroupSalariesDec24V22143(brandNew); updateMeituanJan1073V22144(brandNew); updateBalancesDec24V22145(brandNew); deferXieyeArrearsJanV22146(brandNew); updateASAndYanghuScheduleV22147(brandNew); markXieyeUncertainPauseV22148(brandNew); markJumpPrivateUncertainPauseV22149(brandNew); return brandNew; }
       var base = defaultState();
       parsed.accounts = Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : base.accounts;
       parsed.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories;
@@ -644,9 +644,11 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       updateBalancesDec24V22145(parsed);
       deferXieyeArrearsJanV22146(parsed);
       updateASAndYanghuScheduleV22147(parsed);
+      markXieyeUncertainPauseV22148(parsed);
+      markJumpPrivateUncertainPauseV22149(parsed);
       migrateLegacyState(parsed);
       return parsed;
-    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); migrateMetaAdvanceSalaryV22110(fallback); migrateSavingsGoal5To7WanV22111(fallback); migrateDebtSchedulesDec11V22112(fallback); migrateBundledDec11V22113(fallback); repairManualSpendingDec11V22116(fallback); repairApproxSpendingNotesV22117(fallback); updateCcbBalanceDec13V22119(fallback); updateWechatI5DecV22120(fallback); repairPyWendyIncomeV22121(fallback); repairI5SalaryDateV22122(fallback); addXieyeArrearsPlanV22123(fallback); addDecemberElectricityV22124(fallback); addPhoneTopup10V22125(fallback); repairElectricityUnpaidV22126(fallback); moveGroupTrainingToJanV22127(fallback); addDailySpendingDec13V22128(fallback); repairDailySpendingDec13V22129(fallback); markDailySpendingApproxV22130(fallback); addFamilyTransferDec13V22131(fallback); addDailySpendingDec14V22132(fallback); repairDec14DrinkCategoryV22133(fallback); addDailySpendingDec15V22134(fallback); addDec15SalariesV22135(fallback); updateWeChatSalaryBalanceV22136(fallback); applyDec16PaymentsV22137(fallback); updateMeituanJan986V22138(fallback); markYanghuFiniteV22139(fallback); addWestSalaryDec16V22140(fallback); addXieyeSalaryDec24V22141(fallback); addJumpStreetSalaryDec24V22142(fallback); addJumpGroupSalariesDec24V22143(fallback); updateMeituanJan1073V22144(fallback); updateBalancesDec24V22145(fallback); deferXieyeArrearsJanV22146(fallback); updateASAndYanghuScheduleV22147(fallback); return fallback; }
+    } catch (e) { var fallback = defaultState(); seedDefaultDebts(fallback); seedDefaultRecurring(fallback); migrateRentAndDeposit(fallback); migrateRepairBillsV28(fallback); migrateBundledBills(fallback); migrateBundledBillsV2(fallback); migrateBundledCcbV3(fallback); repairAlipayTrainRefundV2201(fallback); migrateIncomeV29(fallback); migrateIncomeV30(fallback); migratePlanNoTxV31(fallback); migrateRentCashV32(fallback); migrateBalancesV33(fallback); migrateGroupTrainingV34(fallback); migrateBundledDec2026(fallback); migrateDebtMeituanDec18V36(fallback); repairPlatformDuplicatePaymentsV2216(fallback); repairFamilyTransfersNovV2217(fallback); repairWechatNov3V2218(fallback); repairAlipayNov3V2219(fallback); migrateMetaAdvanceSalaryV22110(fallback); migrateSavingsGoal5To7WanV22111(fallback); migrateDebtSchedulesDec11V22112(fallback); migrateBundledDec11V22113(fallback); repairManualSpendingDec11V22116(fallback); repairApproxSpendingNotesV22117(fallback); updateCcbBalanceDec13V22119(fallback); updateWechatI5DecV22120(fallback); repairPyWendyIncomeV22121(fallback); repairI5SalaryDateV22122(fallback); addXieyeArrearsPlanV22123(fallback); addDecemberElectricityV22124(fallback); addPhoneTopup10V22125(fallback); repairElectricityUnpaidV22126(fallback); moveGroupTrainingToJanV22127(fallback); addDailySpendingDec13V22128(fallback); repairDailySpendingDec13V22129(fallback); markDailySpendingApproxV22130(fallback); addFamilyTransferDec13V22131(fallback); addDailySpendingDec14V22132(fallback); repairDec14DrinkCategoryV22133(fallback); addDailySpendingDec15V22134(fallback); addDec15SalariesV22135(fallback); updateWeChatSalaryBalanceV22136(fallback); applyDec16PaymentsV22137(fallback); updateMeituanJan986V22138(fallback); markYanghuFiniteV22139(fallback); addWestSalaryDec16V22140(fallback); addXieyeSalaryDec24V22141(fallback); addJumpStreetSalaryDec24V22142(fallback); addJumpGroupSalariesDec24V22143(fallback); updateMeituanJan1073V22144(fallback); updateBalancesDec24V22145(fallback); deferXieyeArrearsJanV22146(fallback); updateASAndYanghuScheduleV22147(fallback); markXieyeUncertainPauseV22148(fallback); markJumpPrivateUncertainPauseV22149(fallback); return fallback; }
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function findAccount(id) { return state.accounts.filter(function(a){ return a.id === id; })[0] || null; }
@@ -1117,7 +1119,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
   document.getElementById("import-flows-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); var list=Array.isArray(d)?d:d.transactions; if(!Array.isArray(list)) throw new Error("缺少 transactions"); var imported=importTransactions(list); showToast("已合并导入 "+imported+" 笔流水"); el.batchStatus.textContent="已合并导入 "+imported+" 笔流水。"; }catch(err){ alert("无法导入流水 JSON"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("import-json").addEventListener("change", function(){ var f=this.files && this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(d && Array.isArray(d.transactions) && !Array.isArray(d.accounts)){ var imported=importTransactions(d.transactions); showToast("已合并导入 "+imported+" 笔流水"); } else { if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.categories)) throw new Error("格式錯誤"); if(!confirm("导入会覆盖目前数据，确定？"))return; state=d; saveState(); renderAll(); showToast("备份已导入"); } }catch(err){ alert("无法导入：JSON 格式不正确"); } }; r.readAsText(f); this.value=""; });
   document.getElementById("manual-update").addEventListener("click", function(){ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); if (window.caches) caches.keys().then(function(keys){ keys.filter(function(k){return /ledger|finance|month/i.test(k);}).forEach(function(k){caches.delete(k);}); }); setTimeout(function(){ location.replace("?v="+Date.now()); }, 300); });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=136", { updateViaCache: "none" }).catch(function(){});
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./ledger-sw.js?v=138", { updateViaCache: "none" }).catch(function(){});
   window.__monthEndLedgerDebug = { parseBillRawText: parseBillRawText, parseCcbRawText: parseCcbRawText, guessCategoryName: guessCategoryName, monthTotals: monthTotals, recurringMonthTotal: recurringMonthTotal, recurringMonthRows: recurringMonthRows, classSalaryForMonth: classSalaryForMonth, bookClassIncome: bookClassIncome, dailySummary: dailySummary, parseGenericCsvBill: parseGenericCsvBill, creditSummary: creditSummary, payChannelLabel: payChannelLabel, transferTotals: transferTotals, migrateRentAndDeposit: migrateRentAndDeposit, plannedIncomeList: plannedIncomeList, receivePlannedIncome: receivePlannedIncome, incomeRuleList: incomeRuleList, findIncomeRule: findIncomeRule, applyIncomeRulesToExisting: applyIncomeRulesToExisting, state: function () { return state; } };
   el.versionLabel.textContent = "v" + APP_VERSION + (APP_BUILD && APP_BUILD.indexOf("__") < 0 ? "（" + APP_BUILD + "）" : "");
   el.txDate.value = todayText(); if (el.dailyDate) el.dailyDate.value = todayText(); if (el.recStart) el.recStart.value = todayText(); if (el.planDate) el.planDate.value = todayText(); el.amortStart.value = ui.year + "-" + pad(ui.month); el.yearPicker.value = ui.year; el.monthPicker.value = ui.year + "-" + pad(ui.month);
@@ -1289,7 +1291,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     var scheduleRates = schedule && Array.isArray(schedule.rates) ? schedule.rates : [];
     scheduleRates.forEach(function (x) {
       var key = canonicalClassInstitution(x.institution || "未填機構");
-      if (!map[key]) map[key] = { institution: key, recordOnly: !!x.recordOnly, inactive: !!x.inactive, noEstimate: !!x.noEstimate, startMonth: x.startMonth || "", endMonth: x.endMonth || "", endTentative: !!x.endTentative, pauseMonths: [], pauseReason: x.pauseReason || "", payDay: num(x.payDay) || 0, payLabel: x.payLabel || "", classes: 0, pay: 0, missing: 0, actualClasses: 0, actualPay: 0, actualMissing: 0, estimatedClasses: 0, estimatedPay: 0, hasActual: false, estimated: false, pendingRecord: false, notStarted: false, ended: false, paused: false };
+      if (!map[key]) map[key] = { institution: key, recordOnly: !!x.recordOnly, inactive: !!x.inactive, noEstimate: !!x.noEstimate, startMonth: x.startMonth || "", endMonth: x.endMonth || "", endTentative: !!x.endTentative, pauseMonths: [], pauseReason: x.pauseReason || "", payDay: num(x.payDay) || 0, payLabel: x.payLabel || "", classes: 0, pay: 0, missing: 0, actualClasses: 0, actualPay: 0, actualMissing: 0, estimatedClasses: 0, estimatedPay: 0, hasActual: false, estimated: false, pendingRecord: false, notStarted: false, ended: false, paused: false, notEstimated: false };
       else {
         if (x.recordOnly) map[key].recordOnly = true;
         if (!x.inactive) map[key].inactive = false;
@@ -1318,7 +1320,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
         var count = Number(r.count) || 0;
         var rate = classRecordRate(ledger, r);
         var key = canonicalClassInstitution(r.institution || "未填機構");
-        if (!map[key]) map[key] = { institution: key, recordOnly: false, inactive: false, startMonth: "", endMonth: "", endTentative: false, pauseMonths: [], pauseReason: "", classes: 0, pay: 0, missing: 0, actualClasses: 0, actualPay: 0, actualMissing: 0, estimatedClasses: 0, estimatedPay: 0, hasActual: false, estimated: false, pendingRecord: false, notStarted: false, ended: false, paused: false };
+        if (!map[key]) map[key] = { institution: key, recordOnly: false, inactive: false, startMonth: "", endMonth: "", endTentative: false, pauseMonths: [], pauseReason: "", classes: 0, pay: 0, missing: 0, actualClasses: 0, actualPay: 0, actualMissing: 0, estimatedClasses: 0, estimatedPay: 0, hasActual: false, estimated: false, pendingRecord: false, notStarted: false, ended: false, paused: false, notEstimated: false };
         map[key].hasActual = true;
         map[key].actualClasses += count;
         if (rate === null) map[key].actualMissing += count;
@@ -1330,7 +1332,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       row.pendingRecord = !row.hasActual && row.recordOnly && !completedInstitutions[row.institution];
       row.notStarted = !row.hasActual && !row.pendingRecord && !!row.startMonth && result.sourceMonth < row.startMonth;
       row.ended = !row.hasActual && !!row.endMonth && result.sourceMonth > row.endMonth;
-      row.paused = !row.hasActual && row.pauseMonths.indexOf(result.sourceMonth) >= 0;
+      row.paused = !row.hasActual && row.pauseMonths.indexOf(result.sourceMonth) >= 0; row.notEstimated = !row.hasActual && row.noEstimate && !row.paused && !row.ended;
       if (row.hasActual) {
         row.classes = row.actualClasses; row.pay = row.actualPay; row.missing = row.actualMissing; row.estimated = false;
       } else if (row.inactive || row.noEstimate || row.pendingRecord || row.notStarted || row.ended || row.paused) {
@@ -1371,7 +1373,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     if (salary.upcomingInstitutions) estimateNote += ' · ' + salary.upcomingInstitutions + ' 間 2026-10 起';
     if (salary.inactiveInstitutions) estimateNote += ' · ' + salary.inactiveInstitutions + ' 間目前不上';
     if (salary.endedInstitutions) estimateNote += ' · ' + salary.endedInstitutions + ' 間已結束';
-    if (salary.pausedInstitutions) estimateNote += ' · ' + salary.pausedInstitutions + ' 間假期停課';
+    if (salary.pausedInstitutions) estimateNote += ' · ' + salary.pausedInstitutions + ' 間停課／假期';
     var sourceClassesLabel = salary.estimatedInstitutions ? monthLabel(salary.sourceMonth) + '預計授課' : monthLabel(salary.sourceMonth) + '實際上課';
     el.classSalaryPanel.innerHTML =
       '<div class="summary-grid">' +
@@ -1383,14 +1385,14 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
       '</div>';
     el.classSalaryList.innerHTML = rows.length
       ? '<div class="table-wrap"><table class="table"><thead><tr><th>機構</th><th class="num">堂數</th><th class="num">薪資</th><th>發薪日</th><th>狀態</th><th>操作</th></tr></thead><tbody>' + rows.map(function (r) {
-          return '<tr><td><strong>' + esc(r.institution) + '</strong>' + (r.inactive ? ' <span class="badge">目前不上</span>' : '') + (r.ended ? ' <span class="badge">' + esc(r.endMonth) + ' 止</span>' : '') + (r.paused ? ' <span class="badge">' + esc(r.pauseReason || '停課') + '</span>' : '') + (r.pendingRecord ? ' <span class="badge">待上課紀錄</span>' : '') + (r.notStarted ? ' <span class="badge">' + esc(r.startMonth) + ' 起</span>' : '') + (r.estimated ? ' <span class="badge">課表估算</span>' : '') + (r.missing ? ' <span class="warn-chip">' + decimal(r.missing) + ' 堂未設薪資</span>' : '') + '</td><td class="num">' + decimal(r.classes) + '</td><td class="num good">' + money(r.pay) + '</td><td>' + (r.inactive ? '目前不上' : (r.ended ? esc(r.endMonth) + ' 最後授課' : (r.paused ? (esc(r.pauseReason || '假期') + '停課') : (r.pendingRecord ? '等待完成紀錄' : (r.notStarted ? esc(r.startMonth) + ' 起' : esc(r.payDate) + (r.payLabel ? '（' + esc(r.payLabel) + '）' : (r.payDay ? '（每月 ' + r.payDay + ' 日）' : ''))))))) + '</td><td>' + (r.inactive ? '<span class="status-chip wait">不計入</span>' : (r.ended ? '<span class="status-chip wait">已結束</span>' : (r.paused ? '<span class="status-chip wait">停課</span>' : (r.pendingRecord ? '<span class="status-chip wait">尚未確認</span>' : (r.notStarted ? '<span class="status-chip wait">尚未開始</span>' : (r.received ? '<span class="status-chip paid">已收到</span>' : '<span class="status-chip wait">未收到</span>')))))) + '</td><td>' + (r.inactive || r.ended || r.paused || r.pendingRecord || r.notStarted ? '<span class="helper">—</span>' : '<button class="btn small' + (r.received ? "" : " primary") + '" data-class-received="' + esc(r.key) + '" type="button">' + (r.received ? "取消已收到" : "已收到") + '</button>') + '</td></tr>';
+          return '<tr><td><strong>' + esc(r.institution) + '</strong>' + (r.inactive ? ' <span class="badge">目前不上</span>' : '') + (r.ended ? ' <span class="badge">' + esc(r.endMonth) + ' 止</span>' : '') + (r.paused ? ' <span class="badge">' + esc(r.pauseReason || '停課') + '</span>' : '') + (r.notEstimated ? ' <span class="badge">只依上課紀錄</span>' : '') + (r.pendingRecord ? ' <span class="badge">待上課紀錄</span>' : '') + (r.notStarted ? ' <span class="badge">' + esc(r.startMonth) + ' 起</span>' : '') + (r.estimated ? ' <span class="badge">課表估算</span>' : '') + (r.missing ? ' <span class="warn-chip">' + decimal(r.missing) + ' 堂未設薪資</span>' : '') + '</td><td class="num">' + decimal(r.classes) + '</td><td class="num good">' + money(r.pay) + '</td><td>' + (r.inactive ? '目前不上' : (r.ended ? esc(r.endMonth) + ' 最後授課' : (r.paused ? (esc(r.pauseReason || '假期') + '停課') : (r.pendingRecord ? '等待完成紀錄' : (r.notStarted ? esc(r.startMonth) + ' 起' : (r.notEstimated ? '只依實際上課紀錄' : esc(r.payDate) + (r.payLabel ? '（' + esc(r.payLabel) + '）' : (r.payDay ? '（每月 ' + r.payDay + ' 日）' : '')))))))) + '</td><td>' + (r.inactive ? '<span class="status-chip wait">不計入</span>' : (r.ended ? '<span class="status-chip wait">已結束</span>' : (r.paused ? '<span class="status-chip wait">停課</span>' : (r.pendingRecord ? '<span class="status-chip wait">尚未確認</span>' : (r.notStarted ? '<span class="status-chip wait">尚未開始</span>' : (r.notEstimated ? '<span class="status-chip wait">不估算</span>' : (r.received ? '<span class="status-chip paid">已收到</span>' : '<span class="status-chip wait">未收到</span>'))))))) + '</td><td>' + (r.inactive || r.ended || r.paused || r.notEstimated || r.pendingRecord || r.notStarted ? '<span class="helper">—</span>' : '<button class="btn small' + (r.received ? "" : " primary") + '" data-class-received="' + esc(r.key) + '" type="button">' + (r.received ? "取消已收到" : "已收到") + '</button>') + '</td></tr>';
         }).join("") + '</tbody></table></div>'
       : '<div class="empty">' + (canRead ? monthLabel(salary.sourceMonth) + '沒有可計算的上課紀錄（只算「已完成／代課」的紀錄）。' : '讀不到上課紀錄，也沒有可用的固定課表。請先開啟「上課紀錄與薪資統計」，或到上方設定課表。') + '</div>';
     if (el.classSalaryStatus) {
       if (!canRead && rows.length) {
         el.classSalaryStatus.innerHTML = "目前讀不到上課紀錄，以下先依固定課表估算；新機構要等上課紀錄標為「已完成／代課」才計入，<b>不需要</b>等款項到賬或按「已收到」。按「已收到」只做款項追蹤，不會寫入流水或收入統計。";
       } else if (salary.estimatedInstitutions || salary.pendingRecordInstitutions || salary.upcomingInstitutions || salary.inactiveInstitutions || salary.endedInstitutions || salary.pausedInstitutions) {
-        el.classSalaryStatus.innerHTML = (salary.estimatedInstitutions ? "有 " + salary.estimatedInstitutions + " 間機構尚未有該月實際上課紀錄，已先依固定課表估算並標示「課表估算」。" : "") + (salary.pendingRecordInstitutions ? "另有 " + salary.pendingRecordInstitutions + " 間機構要等上課紀錄標為「已完成／代課」後才會計入；不需要等款項到賬或按「已收到」。" : "") + (salary.upcomingInstitutions ? "另有 " + salary.upcomingInstitutions + " 間機構從 2026 年 10 月才開始，之前的薪資不計。" : "") + (salary.inactiveInstitutions ? "另有 " + salary.inactiveInstitutions + " 間目前不上，已從收入預估排除。" : "") + (salary.endedInstitutions ? "另有 " + salary.endedInstitutions + " 間已到最後授課月，之後不再計入。" : "") + (salary.pausedInstitutions ? "另有 " + salary.pausedInstitutions + " 間學校假期期間暫停，當月不計薪；若實際有上課，以完成紀錄為準。" : "");
+        el.classSalaryStatus.innerHTML = (salary.estimatedInstitutions ? "有 " + salary.estimatedInstitutions + " 間機構尚未有該月實際上課紀錄，已先依固定課表估算並標示「課表估算」。" : "") + (salary.pendingRecordInstitutions ? "另有 " + salary.pendingRecordInstitutions + " 間機構要等上課紀錄標為「已完成／代課」後才會計入；不需要等款項到賬或按「已收到」。" : "") + (salary.upcomingInstitutions ? "另有 " + salary.upcomingInstitutions + " 間機構從 2026 年 10 月才開始，之前的薪資不計。" : "") + (salary.inactiveInstitutions ? "另有 " + salary.inactiveInstitutions + " 間目前不上，已從收入預估排除。" : "") + (salary.endedInstitutions ? "另有 " + salary.endedInstitutions + " 間已到最後授課月，之後不再計入。" : "") + (salary.pausedInstitutions ? "另有 " + salary.pausedInstitutions + " 間停課／假期期間暫停，當月不計薪；若實際有上課，以完成紀錄為準。" : "");
       } else {
         el.classSalaryStatus.innerHTML = "這裡只做「上課記錄 ↔ 預計收入」追蹤：按某一列的「已收到」只會改狀態並自動算出未收到金額，<b>不會</b>寫入流水、也<b>不會</b>計入收入統計（收入以實際到帳的微信／支付寶／銀行流水為準）。";
       }
@@ -2872,6 +2874,65 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     return target;
   }
 
+  /* 2026-12-24 謝燁也可能停1-2月：暫不估算，但實際紀錄仍計薪 */
+  function markXieyeUncertainPauseV22148(target) {
+    if (!target || target.xieyePauseV22148) return target;
+    try {
+      var sc = target.incomeSchedule;
+      if (sc && Array.isArray(sc.rates)) {
+        sc.rates.forEach(function (x) {
+          if (x && (x.institution === '謝業' || x.institution === '谢业' || x.institution === '谢烨')) {
+            x.pauseMonths = ['2027-01','2027-02'];
+            x.pauseReason = '可能停課兩個月（待確認）';
+            x.pauseStartDate = '2026-12-25';
+            x.resumeMonthTentative = '2027-03';
+          }
+        });
+      }
+      target.xieyePauseV22148 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.xieyePauseV22148Error = String(e && e.message || e); }
+    return target;
+  }
+
+  /* 2026-12-24 跳動私教與XKING也可能停1-2月：暫不估算，實際紀錄仍計薪 */
+  function markJumpPrivateUncertainPauseV22149(target) {
+    if (!target || target.jumpPrivatePauseV22149) return target;
+    try {
+      var sc = target.incomeSchedule;
+      if (sc && Array.isArray(sc.rates)) {
+        var hasXking = false;
+        sc.rates.forEach(function (x) {
+          if (!x) return;
+          var name = String(x.institution || '');
+          var isPrivate = name === '跳動私教' || name === '跳动私教' || name === '新私教';
+          var isXking = name.toUpperCase() === 'XKING';
+          if (isPrivate || isXking) {
+            var months = Array.isArray(x.pauseMonths) ? x.pauseMonths.slice() : [];
+            ['2027-01','2027-02'].forEach(function (m) { if (months.indexOf(m) < 0) months.push(m); });
+            x.pauseMonths = months;
+            x.pauseReason = '可能停課兩個月（待確認）';
+            x.pauseStartDate = '2026-12-25';
+            x.resumeMonthTentative = '2027-03';
+            if (isXking) hasXking = true;
+          }
+        });
+        if (!hasXking) {
+          sc.rates.push({
+            institution: 'XKING', day: '不固定', time: '依實際上課紀錄', rate: 100,
+            recordOnly: true, noEstimate: true,
+            pauseMonths: ['2027-01','2027-02'], pauseReason: '可能停課兩個月（待確認）',
+            pauseStartDate: '2026-12-25', resumeMonthTentative: '2027-03',
+            payDay: 15, payLabel: '次月15日'
+          });
+        }
+      }
+      target.jumpPrivatePauseV22149 = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
+    } catch (e) { target.jumpPrivatePauseV22149Error = String(e && e.message || e); }
+    return target;
+  }
+
   /* 2026-11-04～12-04 四平台帳單（支付寶／微信／美團／建行，已完成跨來源去重） */
   function migrateBundledDec2026(target) {
     if (!target || target.bundledDec2026V35) return target;
@@ -3125,9 +3186,10 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     { institution: "跳個街舞", day: "週二", time: "14:00–15:10", rate: 100 },
     { institution: "跳個街舞", day: "週三", time: "14:00–15:10", rate: 100 },
     { institution: "跳動全城（凱德壹）", day: "週六", time: "19:30–20:50", rate: 120, inactive: true },
-    { institution: "謝業", day: "週六", time: "10:00–12:00", rate: 200, startMonth: "2026-10" },
-    { institution: "跳動私教", day: "週三", time: "17:00–18:00", rate: 120, startMonth: "2026-11" },
-    { institution: "跳動私教", day: "週五", time: "17:00–18:00", rate: 120, startMonth: "2026-11" },
+    { institution: "謝業", day: "週六", time: "10:00–12:00", rate: 200, startMonth: "2026-10", pauseMonths: ["2027-01","2027-02"], pauseReason: "可能停課兩個月（待確認）" },
+    { institution: "跳動私教", day: "週三", time: "17:00–18:00", rate: 120, startMonth: "2026-11", pauseMonths: ["2027-01","2027-02"], pauseReason: "可能停課兩個月（待確認）" },
+    { institution: "跳動私教", day: "週五", time: "17:00–18:00", rate: 120, startMonth: "2026-11", pauseMonths: ["2027-01","2027-02"], pauseReason: "可能停課兩個月（待確認）" },
+    { institution: "XKING", day: "不固定", time: "依實際上課紀錄", rate: 100, recordOnly: true, noEstimate: true, pauseMonths: ["2027-01","2027-02"], pauseReason: "可能停課兩個月（待確認）" },
     { institution: "PY", day: "週六", time: "19:10–20:00", rate: 80, inactive: true },
     { institution: "PY", day: "週六", time: "20:10–21:00", rate: 80, inactive: true }
   ];
@@ -3142,7 +3204,8 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     "洋湖實驗": { day: 31, label: "次月末" },
     "跳個街舞": { day: 15, label: "次月15日" },
     "PY": { day: 31, label: "次月末" },
-    "跳動私教": { day: 18, label: "次月18日" }
+    "跳動私教": { day: 18, label: "次月18日" },
+    "XKING": { day: 15, label: "次月15日" }
   };
   SEED_INCOME_SCHEDULE.forEach(function (x) { var p = INCOME_PAY_RULES[x.institution]; if (p) { x.payDay = p.day; x.payLabel = p.label; } });
   function incomeSchedule() { var sc = state.incomeSchedule; if (sc && Array.isArray(sc.rates)) return sc; var seed = (typeof SEED_INCOME_SCHEDULE !== "undefined" && Array.isArray(SEED_INCOME_SCHEDULE)) ? SEED_INCOME_SCHEDULE : []; return { rates: seed, family: 2000 }; }
@@ -3172,6 +3235,7 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     var pauseRows = instRows.filter(function (x) { return x.pauseMonths && x.pauseMonths.length; });
     var endNote = endRows.length ? '；' + endRows.map(function (x) { return x.institution + ' 預計做到 ' + x.endMonth + (x.endTentative ? '（待確認）' : ''); }).join('、') : '';
     var pauseNote = pauseRows.length ? '；' + pauseRows.map(function (x) { return x.institution + ' ' + x.pauseMonths.join('、') + ' ' + (x.pauseReason || '暫停'); }).join('、') : '';
+    var noEstimateNote = noEstimateCount ? '；' + noEstimateCount + ' 項只依實際上課紀錄' : '';
     var packageLedger = readClassLedger();
     var packageRows = incomePackages().map(function (pkg) {
       var packageInstitutions = Array.isArray(pkg.institutions) && pkg.institutions.length ? pkg.institutions : [pkg.institution];
@@ -3184,13 +3248,13 @@ input[type=checkbox]{width:auto;min-width:18px;height:18px;accent-color:var(--pr
     var packageHtml = packageRows.length ? '<div class="subcard section"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px"><div><h3 style="margin:0">課包進度（' + packageRows.length + ' 個）</h3><p class="helper" style="margin:5px 0 0">只依上課紀錄的「已完成／代課」逐堂扣減；不用款項到賬，也不先計算還沒上的課。</p></div><span class="pill">依上課紀錄</span></div><div class="table-wrap"><table class="table"><thead><tr><th>課包</th><th class="num">單價</th><th class="num">總值</th><th class="num">已上／總堂數</th><th class="num">剩餘</th><th class="num">已賺薪資</th><th>預計完成</th></tr></thead><tbody>' + packageRows.map(function (x) { return '<tr><td><strong>' + esc(x.pkg.name) + '</strong><div class="helper" style="margin:3px 0 0">' + esc(x.pkg.note || '') + '</div></td><td class="num">' + money(x.pkg.rate) + '</td><td class="num">' + money(x.totalPay) + '</td><td class="num"><strong>' + decimal(x.used) + ' / ' + decimal(x.pkg.totalSessions) + '</strong></td><td class="num">' + decimal(x.remaining) + ' 堂</td><td class="num good">' + money(x.earned) + '</td><td>' + (x.remaining ? ('約 ' + decimal(x.weeksLeft) + ' 週（每週 ' + decimal(x.pkg.sessionsPerWeek) + ' 節）') : '已完成') + (x.readable ? '' : '<div class="helper">讀不到上課紀錄</div>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>' : '';
     el.incomeSchedule.innerHTML =
       '<div class="summary-grid">' +
-        '<div class="summary-card"><span>滿課每週課時費</span><strong class="good">' + money(weekly) + '</strong><small>' + activeRates.length + ' 節/週' + (inactiveCount ? ' · ' + inactiveCount + ' 節目前不上' : '') + (recordRows.length ? ' · 新機構依完成紀錄啟用' : '') + '</small></div>' +
+        '<div class="summary-card"><span>滿課每週課時費</span><strong class="good">' + money(weekly) + '</strong><small>' + activeRates.length + ' 節/週' + (inactiveCount ? ' · ' + inactiveCount + ' 節目前不上' : '') + (noEstimateCount ? ' · ' + noEstimateCount + ' 項只依實際上課紀錄' : '') + (recordRows.length ? ' · 新機構依完成紀錄啟用' : '') + '</small></div>' +
         '<div class="summary-card"><span>滿課每月課時費估算</span><strong class="good">' + money(monthly) + '</strong><small>依 52 週 ÷ 12 平均</small></div>' +
         '<div class="summary-card"><span>親人固定轉帳</span><strong>' + money(sc.family) + '</strong><small>其他收入</small></div>' +
         '<div class="summary-card"><span>每月總收入估算</span><strong>' + money(monthly + num(sc.family)) + '</strong><small>課時費＋親人' + (recordRows.length ? ' · 新機構依完成紀錄啟用' : '') + '</small></div>' +
       '</div>' +
       packageHtml +
-      '<div class="subcard section"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px"><div><h3 style="margin:0">機構預計收入（' + instRows.length + ' 間）</h3><p class="helper" style="margin:5px 0 0">依目前課表與單價自動分組；每月按 52 週 ÷ 12 估算' + startNote + recordNote + endNote + pauseNote + '。</p></div><span class="pill">全部機構</span></div>' +
+      '<div class="subcard section"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px"><div><h3 style="margin:0">機構預計收入（' + instRows.length + ' 間）</h3><p class="helper" style="margin:5px 0 0">依目前課表與單價自動分組；每月按 52 週 ÷ 12 估算' + startNote + recordNote + endNote + pauseNote + noEstimateNote + '。</p></div><span class="pill">全部機構</span></div>' +
         '<div class="table-wrap"><table class="table"><thead><tr><th>機構</th><th class="num">節/週</th><th class="num">每週</th><th class="num">每月估算</th><th class="num">佔課時收入</th></tr></thead><tbody>' +
         instRows.map(function (x) { return '<tr><td><strong>' + esc(x.institution) + '</strong>' + (x.recordOnly ? ' <span class="badge">依上課紀錄啟用</span>' : (x.startMonth ? ' <span class="badge">' + esc(x.startMonth) + ' 起</span>' : '') + (x.endMonth ? ' <span class="badge">' + esc(x.endMonth) + ' 止</span>' : '') + (x.pauseMonths && x.pauseMonths.length ? ' <span class="badge">' + esc(x.pauseReason || '暫停') + '</span>' : '')) + '</td><td class="num">' + x.classes + '</td><td class="num">' + money(x.weekly) + '</td><td class="num good">' + money(x.weekly * 52 / 12) + '</td><td class="num">' + (weekly ? (x.weekly / weekly * 100).toFixed(1) : '0.0') + '%</td></tr>'; }).join('') +
         '</tbody></table></div></div>' +
